@@ -229,6 +229,46 @@ def kernel_list_validators() -> None:
     typer.echo()
 
 
+@kernel_app.command("submit-wo")
+def kernel_submit_wo(
+    folder_id: str = typer.Option(..., "--folder-id", help="ID da pasta do Drive"),
+    activity: list[str] = typer.Option(
+        ..., "--activity", help="Atividade: obter e/ou atomizar"
+    ),
+    probe: bool = typer.Option(False, "--probe", help="Sonda acesso público sem baixar"),
+    root: Path = typer.Option(Path("."), "--root", help="Raiz do repositório"),
+) -> None:
+    """Submete WO pelo Kernel. Sem política de autorização → exit 2."""
+    from packages.cli.kernel_work_order import probe_public_access, submit
+
+    observed = probe_public_access(folder_id) if probe else None
+    try:
+        result = submit(
+            root=root.resolve(),
+            folder_id=folder_id,
+            activities=activity,
+            public_access_probe=observed,
+        )
+    except ValueError as exc:
+        typer.secho(f"❌ Pedido fora do contrato: {exc}", fg=typer.colors.RED)
+        raise typer.Exit(2)
+    typer.echo(
+        json.dumps(
+            {
+                "exit_code": result["exit_code"],
+                "files_downloaded": result["files_downloaded"],
+                "atoms_written": result["atoms_written"],
+                "work_orders": [item["wo_id"] for item in result["work_orders"]],
+                "statuses": [item["status"] for item in result["work_orders"]],
+                "evidence": result["evidence"],
+            },
+            ensure_ascii=False,
+        )
+    )
+    if result["exit_code"] != 0:
+        raise typer.Exit(result["exit_code"])
+
+
 @kernel_app.command("test-validators")
 def kernel_test_validators() -> None:
     """Executa test_suite de todos os validadores."""

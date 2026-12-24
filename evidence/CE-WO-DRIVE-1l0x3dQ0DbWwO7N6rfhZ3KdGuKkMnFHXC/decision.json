@@ -1,0 +1,144 @@
+{
+  "schema": "CE-WO-KERNEL-DECISION-1.0.0",
+  "submitted_by": "kernel",
+  "folder_id": "1l0x3dQ0DbWwO7N6rfhZ3KdGuKkMnFHXC",
+  "activities": [
+    {
+      "schema": "CE-WO-AUTHORIZATION-1.0.0",
+      "wo_id": "CE-WO-DRIVE-1l0x3dQ0DbWwO7N6rfhZ3KdGuKkMnFHXC-OBTER",
+      "slug": "drive_1l0x3dQ0DbWwO7N6rfhZ3KdGuKkMnFHXC_obter",
+      "status": "BLOQUEADO",
+      "estado": "BLOQUEADO",
+      "tarefa": "obter",
+      "folder_id": "1l0x3dQ0DbWwO7N6rfhZ3KdGuKkMnFHXC",
+      "submitted_by": "kernel",
+      "authorized_by": "kernel",
+      "rationale": "Kernel recusou a atividade. A pasta não está autorizada pelas políticas versionadas para obter bytes ou atomizar conteúdo.",
+      "motivos": [
+        "FOLDER_ABSENT_FROM_POLICIES",
+        "METADATA_ONLY_SCOPE",
+        "MISSING_CREDENTIAL",
+        "NO_ALLOW_POLICY",
+        "UNREGISTERED_ROOT"
+      ],
+      "kernel_policy_ids": [
+        "KERNEL-POLICY-001",
+        "KERNEL-POLICY-002",
+        "KERNEL-POLICY-003",
+        "KERNEL-POLICY-004",
+        "KERNEL-POLICY-005",
+        "KERNEL-POLICY-006",
+        "KERNEL-POLICY-007",
+        "KERNEL-POLICY-008",
+        "KERNEL-POLICY-009",
+        "KERNEL-POLICY-010",
+        "KERNEL-POLICY-011",
+        "KERNEL-POLICY-012",
+        "KERNEL-POLICY-013",
+        "KERNEL-POLICY-014",
+        "KERNEL-POLICY-015",
+        "KERNEL-POLICY-016",
+        "KERNEL-POLICY-017",
+        "KERNEL-POLICY-018",
+        "KERNEL-POLICY-019",
+        "KERNEL-POLICY-020"
+      ],
+      "drive_scope": "registered_roots_metadata_only",
+      "drive_restrictions": [
+        "NO_CANONICAL_PROMOTION",
+        "NO_DELETE",
+        "NO_PUBLICATION",
+        "READ_ONLY"
+      ],
+      "credential_present": false,
+      "files_downloaded": 0,
+      "atoms_written": 0,
+      "exit_code": 2,
+      "conditions": [
+        "Execução somente com WO autorizada pelo Kernel",
+        "Pasta precisa constar de config/drive_inventory_roots_20261016.json",
+        "Escopo atual não adquire bytes nem promove canônico",
+        "Credencial GDRIVE_SA_KEY ou DRIVE_ACCESS_TOKEN obrigatória para inventário"
+      ],
+      "evidence_reference": "evidence/CE-WO-DRIVE-1l0x3dQ0DbWwO7N6rfhZ3KdGuKkMnFHXC/decision.json",
+      "timestamp": "2026-12-24T23:42:38+00:00"
+    },
+    {
+      "schema": "CE-WO-AUTHORIZATION-1.0.0",
+      "wo_id": "CE-WO-DRIVE-1l0x3dQ0DbWwO7N6rfhZ3KdGuKkMnFHXC-ATOMIZAR",
+      "slug": "drive_1l0x3dQ0DbWwO7N6rfhZ3KdGuKkMnFHXC_atomizar",
+      "status": "BLOQUEADO",
+      "estado": "BLOQUEADO",
+      "tarefa": "atomizar",
+      "folder_id": "1l0x3dQ0DbWwO7N6rfhZ3KdGuKkMnFHXC",
+      "submitted_by": "kernel",
+      "authorized_by": "kernel",
+      "rationale": "Kernel recusou a atividade. A pasta não está autorizada pelas políticas versionadas para obter bytes ou atomizar conteúdo.",
+      "motivos": [
+        "FOLDER_ABSENT_FROM_POLICIES",
+        "METADATA_ONLY_SCOPE",
+        "MISSING_CREDENTIAL",
+        "NO_ALLOW_POLICY",
+        "NO_CANONICAL_PROMOTION",
+        "SOURCE_POLICY_UNRESOLVED",
+        "UNREGISTERED_ROOT"
+      ],
+      "kernel_policy_ids": [
+        "KERNEL-POLICY-001",
+        "KERNEL-POLICY-002",
+        "KERNEL-POLICY-003",
+        "KERNEL-POLICY-004",
+        "KERNEL-POLICY-005",
+        "KERNEL-POLICY-006",
+        "KERNEL-POLICY-007",
+        "KERNEL-POLICY-008",
+        "KERNEL-POLICY-009",
+        "KERNEL-POLICY-010",
+        "KERNEL-POLICY-011",
+        "KERNEL-POLICY-012",
+        "KERNEL-POLICY-013",
+        "KERNEL-POLICY-014",
+        "KERNEL-POLICY-015",
+        "KERNEL-POLICY-016",
+        "KERNEL-POLICY-017",
+        "KERNEL-POLICY-018",
+        "KERNEL-POLICY-019",
+        "KERNEL-POLICY-020"
+      ],
+      "drive_scope": "registered_roots_metadata_only",
+      "drive_restrictions": [
+        "NO_CANONICAL_PROMOTION",
+        "NO_DELETE",
+        "NO_PUBLICATION",
+        "READ_ONLY"
+      ],
+      "credential_present": false,
+      "files_downloaded": 0,
+      "atoms_written": 0,
+      "exit_code": 2,
+      "conditions": [
+        "Execução somente com WO autorizada pelo Kernel",
+        "Pasta precisa constar de config/drive_inventory_roots_20261016.json",
+        "Escopo atual não adquire bytes nem promove canônico",
+        "Credencial GDRIVE_SA_KEY ou DRIVE_ACCESS_TOKEN obrigatória para inventário"
+      ],
+      "evidence_reference": "evidence/CE-WO-DRIVE-1l0x3dQ0DbWwO7N6rfhZ3KdGuKkMnFHXC/decision.json",
+      "timestamp": "2026-12-24T23:42:38+00:00"
+    }
+  ],
+  "files_downloaded": 0,
+  "atoms_written": 0,
+  "exit_code": 2,
+  "policies_sha256": "accef64349f392c4d61fbbd020e3f37134ad8441117dbdfae5e3d5cc8ca00c92",
+  "public_access_probe": {
+    "folder": {
+      "status": 302,
+      "login_redirect": true
+    },
+    "embed": {
+      "status": 500,
+      "login_redirect": false
+    }
+  },
+  "timestamp": "2026-12-24T23:42:38+00:00"
+}
